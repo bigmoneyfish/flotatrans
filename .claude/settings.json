@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(schtasks /create /tn \"FloTaTrans - Webeye Sync\" /tr \"\\\\\"C:\\\\xampp\\\\php\\\\php.exe\\\\\" \\\\\"C:\\\\xampp\\\\htdocs\\\\flotatrans\\\\modules\\\\Masini\\\\webeye_sync_cron.php\\\\\"\" /sc minute /mo 30 /ru SYSTEM /f)",
+      "PowerShell(& \"C:\\\\xampp\\\\php\\\\php.exe\" -l \"C:\\\\xampp\\\\htdocs\\\\flotatrans\\\\modules\\\\Masini\\\\webeye_sync_cron.php\")",
+      "PowerShell(& \"C:\\\\xampp\\\\php\\\\php.exe\" -l \"C:\\\\xampp\\\\htdocs\\\\flotatrans\\\\app\\\\webeye_client.php\")",
+      "PowerShell(& \"C:\\\\xampp\\\\php\\\\php.exe\" -l \"C:\\\\xampp\\\\htdocs\\\\flotatrans\\\\modules\\\\Masini\\\\webeye_sync.php\")",
+      "PowerShell(schtasks /query /tn \"FloTaTrans - Webeye Sync\" /fo LIST)",
+      "PowerShell(schtasks /delete /tn \"FloTaTrans - Webeye Sync\" /f)",
+      "PowerShell(schtasks /query /tn \"FloTaTrans - Webeye Sync AM\" /fo LIST)",
+      "PowerShell(schtasks /query /tn \"FloTaTrans - Webeye Sync PM\" /fo LIST)"
+    ]
+  }
+}

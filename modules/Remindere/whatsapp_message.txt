@@ -1,0 +1,22 @@
+⚠️ Raport zilnic expirări
+
+<30 ZILE:
+- CV70NIS ITP – 22 zile
+- CV07ANA ITP – 21 zile
+- B803NIS Leasing – 21 zile
+- B804NIS Leasing – 22 zile
+
+<7 ZILE:
+- CV07ANA Autorizație DN1 – 4 zile
+- CJ70LEK Autorizație DN1 – 4 zile
+- B701NIS Autorizație DN1 – 4 zile
+- B702NIS Autorizație DN1 – 4 zile
+- B703NIS Autorizație DN1 – 4 zile
+- B704NIS Autorizație DN1 – 4 zile
+- B802NIS Leasing – 5 zile
+
+<2 ZILE:
+- TEST RCA – -0 zile
+- TEST ITP – -1 zile
+
+📅 20.12.2025

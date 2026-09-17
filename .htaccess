@@ -1,0 +1,66 @@
+Options -Indexes
+RewriteEngine On
+RewriteBase /flotatrans/
+
+# evită dublarea extensiei .php cand un link relativ dintr-un modul
+# (ex: action="ceva.php" sau header Location: "ceva.php" intr-un formular)
+# include deja extensia — fara asta, regulile de mai jos ("^Modul/(.*)$
+# modules/Modul/$1.php") ar mai adauga un .php peste cel deja prezent
+# si ar da 404 (ex: Alimentari/import_pdf_confirm.php.php)
+RewriteCond %{DOCUMENT_ROOT}/modules/$1/$2.php -f
+RewriteRule ^([A-Za-z0-9_]+)/([A-Za-z0-9_\-]+)\.php$ modules/$1/$2.php [L]
+
+# elimină .php din URL
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.php -f
+RewriteRule ^(.+)$ $1.php [L]
+
+# module existente
+RewriteRule ^Masini/(.*)$ modules/Masini/$1.php [L]
+RewriteRule ^Remorci/(.*)$ modules/Remorci/$1.php [L]
+RewriteRule ^Documente/(.*)$ modules/Documente/$1.php [L]
+RewriteRule ^Mentenanta/(.*)$ modules/Mentenanta/$1.php [L]
+RewriteRule ^Intretinere/(.*)$ modules/Intretinere/$1.php [L]
+RewriteRule ^IntretinereRemorci/(.*)$ modules/IntretinereRemorci/$1.php [L]
+RewriteRule ^Curse/(.*)$ modules/Curse/$1.php [L]
+RewriteRule ^Tahograf/(.*)$ modules/Tahograf/$1.php [L]
+RewriteRule ^Soferi/(.*)$ modules/Soferi/$1.php [L]
+RewriteRule ^Salarii/(.*)$ modules/Salarii/$1.php [L]
+RewriteRule ^CheltuieliAdmin/(.*)$ modules/CheltuieliAdmin/$1.php [L]
+RewriteRule ^Files/(.*)$ modules/Files/$1.php [L]
+RewriteRule ^Remindere/(.*)$ modules/Remindere/$1.php [L]
+RewriteRule ^Alimentari/(.*)$ modules/Alimentari/$1.php [L]
+RewriteRule ^Gestiune/(.*)$ modules/Gestiune/$1.php [L]
+RewriteRule ^Angajati/(.*)$ modules/Angajati/$1.php [L]
+RewriteRule ^Devize/(.*)$ modules/Devize/$1.php [L]
+RewriteRule ^Birocratie/(.*)$ modules/Birocratie/$1.php [L]
+RewriteRule ^Facturi/(.*)$ modules/Facturi/$1.php [L]
+RewriteRule ^Adblue/(.*)$ modules/Adblue/$1.php [L]
+RewriteRule ^Formulare/(.*)$ modules/Formulare/$1.php [L]
+RewriteRule ^Bursa/(.*)$ modules/Bursa/$1.php [L]
+RewriteRule ^NumereInregistrare/?$ modules/NumereInregistrare/index.php [L]
+RewriteRule ^NumereInregistrare/(.*)$ modules/NumereInregistrare/$1.php [L]
+
+RewriteRule ^Wialon/?$ modules/Wialon/index.php [L]
+RewriteRule ^Wialon/(.*)$ modules/Wialon/$1.php [L]
+
+RewriteRule ^TrackGPS/?$ modules/TrackGPS/index.php [L]
+RewriteRule ^TrackGPS/(.*)$ modules/TrackGPS/$1.php [L]
+
+RewriteRule ^CRM/?$ modules/CRM/index.php [L]
+RewriteRule ^CRM/(.*)$ modules/CRM/$1.php [L]
+
+RewriteRule ^Tasks/?$ modules/Tasks/index.php [L]
+RewriteRule ^Tasks/(.*)$ modules/Tasks/$1.php [L]
+
+
+# ➕ ADAUGĂ ASTA:
+RewriteRule ^Dashboard/(.*)$ modules/Dashboard/$1.php [L]
+RewriteRule ^Dashboard$ modules/Dashboard/index.php [L]
+
+# pagini publice
+RewriteRule ^login$ public/login.php [L]
+RewriteRule ^register$ public/register.php [L]
+RewriteRule ^dashboard$ public/dashboard.php [L]
+RewriteRule ^logout$ public/logout.php [L]
+RewriteRule ^admin$ public/admin.php [L]

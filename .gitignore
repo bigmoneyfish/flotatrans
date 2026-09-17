@@ -1,0 +1,29 @@
+# Secrets / credentials
+.env
+.env.*
+*.pem
+*.key
+
+# Sesiune WhatsApp (whatsapp-web.js) — conține autentificarea reală a contului
+# de WhatsApp folosit pentru remindere; NU trebuie să ajungă niciodată în git.
+modules/Remindere/.wwebjs_auth/
+modules/Remindere/.wwebjs_cache/
+
+# Dependințe
+/vendor/
+/node_modules/
+
+# Documente/fișiere încărcate de utilizatori (date de business, nu cod sursă)
+/uploads/
+
+# Arhive backup ad-hoc lăsate în proiect (nu sunt sursa curentă)
+*.zip
+
+# Loguri
+*.log
+
+# Fișier de business rătăcit la rădăcină, nu ține de cod
+/Comanda FM Logistics-2089.xlsx
+
+# Setări locale Claude Code (specifice mașinii, nu de partajat)
+.claude/settings.local.json

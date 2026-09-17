@@ -1,0 +1,2120 @@
+﻿<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flota Transport — Documentație & Manual de Utilizare</title>
+<style>
+/* ───────────────────────────────────────
+   RESET & BASE
+─────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --gold:      #C9A84C;
+  --gold-dark: #8C6E2A;
+  --ink:       #1A1A1A;
+  --muted:     #555;
+  --border:    #DDD;
+  --bg-light:  #F7F6F2;
+  --bg-page:   #FFFFFF;
+  --font-body: 'Segoe UI', Arial, sans-serif;
+  --font-head: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 10.5pt;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--bg-page);
+}
+
+/* ───────────────────────────────────────
+   PRINT SETTINGS
+─────────────────────────────────────── */
+@page {
+  size: A4;
+  margin: 20mm 18mm 20mm 22mm;
+
+  @bottom-right {
+    content: counter(page);
+    font-size: 8pt;
+    color: #999;
+  }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  #sidebar   { display: none !important; }
+  #sb-toggle { display: none !important; }
+  body { margin-left: 0 !important; }
+  .cover { margin-left: 0 !important; }
+  h1, h2, h3 { page-break-after: avoid; }
+  .page-break { page-break-before: always; }
+  .module-section { page-break-inside: avoid; }
+  table { page-break-inside: avoid; }
+  .cover { page-break-after: always; }
+  .toc { page-break-after: always; }
+  .brief-section { page-break-after: always; }
+}
+
+/* ───────────────────────────────────────
+   PRINT BUTTON
+─────────────────────────────────────── */
+.print-btn {
+  position: fixed;
+  top: 14px;
+  right: 18px;
+  background: var(--gold);
+  color: #fff;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.print-btn:hover { background: var(--gold-dark); }
+
+/* ───────────────────────────────────────
+   SIDEBAR
+─────────────────────────────────────── */
+body { margin-left: 264px; }
+
+.cover { min-height: 100vh; }
+
+#sidebar {
+  position: fixed;
+  top: 0; left: 0;
+  width: 264px;
+  height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #FAFAF9;
+  border-right: 1px solid #E8E4DC;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  scrollbar-width: thin;
+  scrollbar-color: #DDD transparent;
+}
+
+#sidebar::-webkit-scrollbar { width: 4px; }
+#sidebar::-webkit-scrollbar-thumb { background: #DDD; border-radius: 4px; }
+
+.sb-head {
+  padding: 18px 16px 14px;
+  border-bottom: 1px solid #E8E4DC;
+  flex-shrink: 0;
+}
+
+.sb-logo {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sb-logo-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+
+.sb-sub {
+  font-size: 10px;
+  color: #999;
+  margin-top: 2px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* Search */
+.sb-search {
+  padding: 10px 12px;
+  border-bottom: 1px solid #E8E4DC;
+  flex-shrink: 0;
+}
+
+.sb-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.sb-search-wrap svg {
+  position: absolute;
+  left: 8px;
+  color: #AAA;
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+.sb-search input {
+  width: 100%;
+  border: 1px solid #E0DDD8;
+  border-radius: 6px;
+  padding: 6px 8px 6px 28px;
+  font-size: 12px;
+  background: #fff;
+  color: var(--ink);
+  outline: none;
+  font-family: inherit;
+}
+
+.sb-search input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(201,168,76,0.15);
+}
+
+/* Nav */
+.sb-nav {
+  flex: 1;
+  padding: 8px 0 20px;
+  overflow-y: auto;
+}
+
+.sb-group {
+  margin-bottom: 4px;
+}
+
+.sb-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 16px 4px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.sb-group-label {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #AAA;
+}
+
+.sb-group-arrow {
+  font-size: 9px;
+  color: #CCC;
+  transition: transform 0.18s;
+}
+
+.sb-group.collapsed .sb-group-arrow { transform: rotate(-90deg); }
+.sb-group.collapsed .sb-items { display: none; }
+
+.sb-items { padding-bottom: 4px; }
+
+.sb-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 16px 5px 16px;
+  font-size: 12.5px;
+  color: #444;
+  text-decoration: none;
+  border-radius: 0;
+  transition: background 0.1s, color 0.1s;
+  cursor: pointer;
+  line-height: 1.3;
+  position: relative;
+}
+
+.sb-item:hover {
+  background: rgba(201,168,76,0.08);
+  color: var(--ink);
+}
+
+.sb-item.active {
+  color: var(--gold-dark);
+  font-weight: 600;
+  background: rgba(201,168,76,0.1);
+}
+
+.sb-item.active::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--gold);
+  border-radius: 0 2px 2px 0;
+}
+
+.sb-item-icon {
+  font-size: 13px;
+  line-height: 1;
+  width: 18px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.sb-item.child {
+  padding-left: 36px;
+  font-size: 12px;
+  color: #666;
+}
+
+.sb-item.child.active {
+  color: var(--gold-dark);
+  background: rgba(201,168,76,0.07);
+}
+
+/* Footer */
+.sb-foot {
+  padding: 12px 16px;
+  border-top: 1px solid #E8E4DC;
+  font-size: 10px;
+  color: #BBB;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Search highlight */
+.sb-item.hidden { display: none; }
+.sb-group.all-hidden .sb-group-label { opacity: 0.35; }
+
+/* ── Mobile toggle ── */
+#sb-toggle {
+  display: none;
+  position: fixed;
+  top: 14px; left: 14px;
+  z-index: 9998;
+  background: var(--gold);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  width: 36px; height: 36px;
+  font-size: 16px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+}
+
+#sb-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.3);
+  z-index: 199;
+}
+
+@media (max-width: 900px) {
+  body { margin-left: 0; }
+  #sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.22s ease;
+    box-shadow: 4px 0 24px rgba(0,0,0,0.12);
+  }
+  #sidebar.open { transform: translateX(0); }
+  #sb-toggle { display: flex; }
+  #sb-overlay.open { display: block; }
+  .print-btn { right: 14px; top: 14px; }
+}
+
+/* ───────────────────────────────────────
+   COVER PAGE
+─────────────────────────────────────── */
+.cover {
+  height: 100vh;
+  min-height: 600px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 60px 70px;
+  background: var(--bg-page);
+  position: relative;
+}
+
+.cover::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 8px;
+  height: 100%;
+  background: var(--gold);
+}
+
+.cover-tag {
+  font-size: 9pt;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 24px;
+}
+
+.cover h1 {
+  font-size: 38pt;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+
+.cover-sub {
+  font-size: 14pt;
+  color: var(--muted);
+  margin-bottom: 50px;
+  font-weight: 400;
+}
+
+.cover-meta {
+  font-size: 9pt;
+  color: #999;
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+  width: 100%;
+}
+
+.cover-meta span { margin-right: 24px; }
+
+/* ───────────────────────────────────────
+   TABLE OF CONTENTS
+─────────────────────────────────────── */
+.toc {
+  padding: 50px 0 30px;
+}
+
+.toc-title {
+  font-size: 20pt;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 28px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--gold);
+}
+
+.toc-group {
+  margin-bottom: 20px;
+}
+
+.toc-group-label {
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  margin-bottom: 6px;
+}
+
+.toc-item {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 2px 0;
+  font-size: 10pt;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.toc-item .toc-dots {
+  flex: 1;
+  border-bottom: 1px dotted #CCC;
+  margin: 0 4px;
+}
+
+.toc-item .toc-pg {
+  font-size: 9pt;
+  color: var(--muted);
+  min-width: 18px;
+  text-align: right;
+}
+
+.toc-item span:first-child {
+  font-size: 9pt;
+  color: #AAA;
+  min-width: 28px;
+}
+
+/* ───────────────────────────────────────
+   SECTION HEADINGS
+─────────────────────────────────────── */
+.section-label {
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+h2.section-title {
+  font-size: 22pt;
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--gold);
+}
+
+h3.module-title {
+  font-size: 13pt;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 28px 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+h3.module-title::before {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 1em;
+  background: var(--gold);
+  border-radius: 2px;
+}
+
+h4 {
+  font-size: 10pt;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 16px 0 6px;
+}
+
+p { margin-bottom: 10px; }
+
+/* ───────────────────────────────────────
+   MODULE SECTION
+─────────────────────────────────────── */
+.module-section {
+  background: var(--bg-page);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 18px 22px;
+  margin-bottom: 18px;
+}
+
+.module-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.module-icon {
+  font-size: 22px;
+  line-height: 1;
+  flex-shrink: 0;
+  width: 36px;
+  text-align: center;
+}
+
+.module-info h3 {
+  font-size: 12pt;
+  font-weight: 700;
+  margin: 0 0 2px;
+  color: var(--ink);
+}
+
+.module-info .module-desc {
+  font-size: 9pt;
+  color: var(--muted);
+  margin: 0;
+}
+
+.module-body { font-size: 9.5pt; color: var(--ink); }
+
+.tag {
+  display: inline-block;
+  background: var(--bg-light);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 7px;
+  font-size: 8pt;
+  color: var(--muted);
+  margin: 2px 2px 2px 0;
+}
+
+.tag.admin { background: #FEF3C7; border-color: #FCD34D; color: #92400E; }
+.tag.green { background: #ECFDF5; border-color: #6EE7B7; color: #065F46; }
+.tag.blue  { background: #EFF6FF; border-color: #93C5FD; color: #1E40AF; }
+
+/* ───────────────────────────────────────
+   TABLES
+─────────────────────────────────────── */
+table.doc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9pt;
+  margin: 10px 0;
+}
+
+table.doc-table th {
+  background: var(--bg-light);
+  font-weight: 700;
+  text-align: left;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  font-size: 8pt;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+table.doc-table td {
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  vertical-align: top;
+}
+
+table.doc-table tr:nth-child(even) td { background: var(--bg-light); }
+
+/* ───────────────────────────────────────
+   ROLE CARDS
+─────────────────────────────────────── */
+.role-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 16px 0;
+}
+
+.role-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+
+.role-card h4 {
+  margin: 0 0 6px;
+  font-size: 10pt;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.role-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.role-card ul {
+  padding-left: 16px;
+  font-size: 8.5pt;
+  color: var(--muted);
+  margin: 0;
+}
+
+.role-card ul li { margin-bottom: 2px; }
+
+/* ───────────────────────────────────────
+   CALLOUT / NOTE
+─────────────────────────────────────── */
+.callout {
+  background: #FFFBEB;
+  border-left: 3px solid #F59E0B;
+  padding: 8px 12px;
+  font-size: 9pt;
+  color: #78350F;
+  margin: 10px 0;
+  border-radius: 0 4px 4px 0;
+}
+
+.callout.info {
+  background: #EFF6FF;
+  border-color: #3B82F6;
+  color: #1E3A8A;
+}
+
+/* ───────────────────────────────────────
+   STEP LIST
+─────────────────────────────────────── */
+.steps {
+  counter-reset: step;
+  list-style: none;
+  padding: 0;
+  margin: 8px 0;
+}
+
+.steps li {
+  counter-increment: step;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 7px;
+  font-size: 9.5pt;
+}
+
+.steps li::before {
+  content: counter(step);
+  background: var(--gold);
+  color: #fff;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 8pt;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* ───────────────────────────────────────
+   CHIP LEGEND
+─────────────────────────────────────── */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 20px;
+  font-size: 8pt;
+  font-weight: 600;
+}
+
+.chip-red   { background: #FEE2E2; color: #991B1B; }
+.chip-orange{ background: #FEF3C7; color: #92400E; }
+.chip-green { background: #DCFCE7; color: #166534; }
+.chip-gray  { background: #F3F4F6; color: #374151; }
+
+/* ───────────────────────────────────────
+   MAIN CONTAINER
+─────────────────────────────────────── */
+.content {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 30px 20px 60px;
+}
+
+.spacer { height: 30px; }
+.divider { border: none; border-top: 1px solid var(--border); margin: 28px 0; }
+</style>
+</head>
+<body>
+
+<!-- ═══ SIDEBAR ═══ -->
+<button id="sb-toggle" onclick="toggleSidebar()" aria-label="Meniu">☰</button>
+<div id="sb-overlay" onclick="closeSidebar()"></div>
+
+<nav id="sidebar">
+  <div class="sb-head">
+    <div class="sb-logo">
+      <span class="sb-logo-dot"></span>
+      Flota Transport
+    </div>
+    <div class="sb-sub">Manual de utilizare</div>
+  </div>
+
+  <div class="sb-search">
+    <div class="sb-search-wrap">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="sbSearch" placeholder="Caută…" oninput="filterSidebar(this.value)">
+    </div>
+  </div>
+
+  <div class="sb-nav">
+
+    <!-- Introducere -->
+    <div class="sb-group" data-group="intro">
+      <div class="sb-group-header" onclick="toggleGroup(this)">
+        <span class="sb-group-label">Introducere</span>
+        <span class="sb-group-arrow">▾</span>
+      </div>
+      <div class="sb-items">
+        <a class="sb-item" href="#brief" onclick="closeSidebar()">
+          <span class="sb-item-icon">📋</span> Brief aplicație
+        </a>
+        <a class="sb-item" href="#roluri" onclick="closeSidebar()">
+          <span class="sb-item-icon">👤</span> Roluri &amp; Permisiuni
+        </a>
+      </div>
+    </div>
+
+    <!-- Flotă -->
+    <div class="sb-group" data-group="flota">
+      <div class="sb-group-header" onclick="toggleGroup(this)">
+        <span class="sb-group-label">Flotă</span>
+        <span class="sb-group-arrow">▾</span>
+      </div>
+      <div class="sb-items">
+        <a class="sb-item" href="#masini" onclick="closeSidebar()">
+          <span class="sb-item-icon">🚛</span> Mașini
+        </a>
+        <a class="sb-item child" href="#remorci" onclick="closeSidebar()">
+          <span class="sb-item-icon">🛞</span> Remorci
+        </a>
+        <a class="sb-item" href="#documente" onclick="closeSidebar()">
+          <span class="sb-item-icon">📄</span> Documente
+        </a>
+        <a class="sb-item child" href="#remindere" onclick="closeSidebar()">
+          <span class="sb-item-icon">🔔</span> Remindere
+        </a>
+      </div>
+    </div>
+
+    <!-- Operațional -->
+    <div class="sb-group" data-group="operational">
+      <div class="sb-group-header" onclick="toggleGroup(this)">
+        <span class="sb-group-label">Operațional</span>
+        <span class="sb-group-arrow">▾</span>
+      </div>
+      <div class="sb-items">
+        <a class="sb-item" href="#curse" onclick="closeSidebar()">
+          <span class="sb-item-icon">📦</span> Curse
+        </a>
+        <a class="sb-item" href="#bursa" onclick="closeSidebar()">
+          <span class="sb-item-icon">📦</span> Bursă
+        </a>
+        <a class="sb-item" href="#crm" onclick="closeSidebar()">
+          <span class="sb-item-icon">📬</span> CRM Email
+        </a>
+        <a class="sb-item child" href="#wialon" onclick="closeSidebar()">
+          <span class="sb-item-icon">🛰</span> Wialon GPS
+        </a>
+      </div>
+    </div>
+
+    <!-- Costuri -->
+    <div class="sb-group" data-group="costuri">
+      <div class="sb-group-header" onclick="toggleGroup(this)">
+        <span class="sb-group-label">Costuri &amp; Stocuri</span>
+        <span class="sb-group-arrow">▾</span>
+      </div>
+      <div class="sb-items">
+        <a class="sb-item" href="#alimentari" onclick="closeSidebar()">
+          <span class="sb-item-icon">⛽</span> Alimentări
+        </a>
+        <a class="sb-item child" href="#adblue" onclick="closeSidebar()">
+          <span class="sb-item-icon">💧</span> Stoc Adblue
+        </a>
+        <a class="sb-item child" href="#gestiune" onclick="closeSidebar()">
+          <span class="sb-item-icon">📦</span> Gestiune Piese
+        </a>
+        <a class="sb-item child" href="#cheltuieli" onclick="closeSidebar()">
+          <span class="sb-item-icon">📌</span> Cheltuieli Admin
+        </a>
+      </div>
+    </div>
+
+    <!-- Mentenanță -->
+    <div class="sb-group" data-group="mentenanta">
+      <div class="sb-group-header" onclick="toggleGroup(this)">
+        <span class="sb-group-label">Mentenanță</span>
+        <span class="sb-group-arrow">▾</span>
+      </div>
+      <div class="sb-items">
+        <a class="sb-item" href="#mentenanta" onclick="closeSidebar()">
+          <span class="sb-item-icon">🛠</span> Fișe Garaj
+        </a>
+        <a class="sb-item child" href="#intretinere" onclick="closeSidebar()">
+          <span class="sb-item-icon">🧰</span> Întreținere Auto
+        </a>
+        <a class="sb-item child" href="#intretinere" onclick="closeSidebar()">
+          <span class="sb-item-icon">🔩</span> Întreținere Remorci
+        </a>
+        <a class="sb-item" href="#tahograf" onclick="closeSidebar()">
+          <span class="sb-item-icon">⏱</span> Tahograf &amp; Carduri
+        </a>
+      </div>
+    </div>
+
+    <!-- Financiar -->
+    <div class="sb-group" data-group="financiar">
+      <div class="sb-group-header" onclick="toggleGroup(this)">
+        <span class="sb-group-label">Financiar &amp; HR</span>
+        <span class="sb-group-arrow">▾</span>
+      </div>
+      <div class="sb-items">
+        <a class="sb-item" href="#dashboard-fin" onclick="closeSidebar()">
+          <span class="sb-item-icon">📊</span> Dashboard Financiar
+        </a>
+        <a class="sb-item child" href="#salarii" onclick="closeSidebar()">
+          <span class="sb-item-icon">💼</span> Salarii
+        </a>
+        <a class="sb-item child" href="#devize" onclick="closeSidebar()">
+          <span class="sb-item-icon">📄</span> Devize
+        </a>
+        <a class="sb-item child" href="#facturi" onclick="closeSidebar()">
+          <span class="sb-item-icon">🧾</span> Facturi
+        </a>
+        <a class="sb-item" href="#angajati" onclick="closeSidebar()">
+          <span class="sb-item-icon">🧍</span> Angajați
+        </a>
+      </div>
+    </div>
+
+    <!-- Administrare -->
+    <div class="sb-group" data-group="admin">
+      <div class="sb-group-header" onclick="toggleGroup(this)">
+        <span class="sb-group-label">Administrare</span>
+        <span class="sb-group-arrow">▾</span>
+      </div>
+      <div class="sb-items">
+        <a class="sb-item" href="#arhiva" onclick="closeSidebar()">
+          <span class="sb-item-icon">🗄</span> Arhivă
+        </a>
+        <a class="sb-item child" href="#formulare" onclick="closeSidebar()">
+          <span class="sb-item-icon">📄</span> Formulare
+        </a>
+        <a class="sb-item child" href="#numere" onclick="closeSidebar()">
+          <span class="sb-item-icon">🔢</span> Numere Înregistrare
+        </a>
+        <a class="sb-item child" href="#loguri" onclick="closeSidebar()">
+          <span class="sb-item-icon">📝</span> Loguri Sistem
+        </a>
+        <a class="sb-item child" href="#admin" onclick="closeSidebar()">
+          <span class="sb-item-icon">⚙</span> Administrare
+        </a>
+      </div>
+    </div>
+
+    <!-- Interfață -->
+    <div class="sb-group" data-group="interfata">
+      <div class="sb-group-header" onclick="toggleGroup(this)">
+        <span class="sb-group-label">Interfață</span>
+        <span class="sb-group-arrow">▾</span>
+      </div>
+      <div class="sb-items">
+        <a class="sb-item" href="#interfata" onclick="closeSidebar()">
+          <span class="sb-item-icon">🎨</span> Teme &amp; Stiluri
+        </a>
+      </div>
+    </div>
+
+  </div><!-- /sb-nav -->
+
+  <div class="sb-foot">
+    <span>Flota Transport v2025</span>
+    <span style="color:#CCC;">Manual</span>
+  </div>
+</nav>
+
+<button class="print-btn no-print" onclick="window.print()">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+  Salvează PDF
+</button>
+
+<!-- ═══════════════════════════════════════
+     COPERTĂ
+═══════════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-tag">Software de Gestiune Flotă</div>
+  <h1>Flota Transport</h1>
+  <p class="cover-sub">Documentație Tehnică &amp; Manual de Utilizare</p>
+  <p style="color:var(--muted);font-size:10pt;margin-bottom:40px;max-width:480px;">
+    Platformă web integrată pentru managementul flotei de transport rutier —
+    mașini, curse, financiar, mentenanță și personal.
+  </p>
+  <div class="cover-meta">
+    <span>Versiune: 2025</span>
+    <span>Limbă: Română</span>
+    <span>Platformă: Web (PHP / MySQL)</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     CUPRINS
+═══════════════════════════════════════ -->
+<div class="content toc">
+  <h2 class="toc-title">Cuprins</h2>
+
+  <div class="toc-group">
+    <div class="toc-group-label">Introducere</div>
+    <a class="toc-item" href="#brief"><span>01</span> Brief aplicație<span class="toc-dots"></span></a>
+    <a class="toc-item" href="#roluri"><span>02</span> Roluri și permisiuni<span class="toc-dots"></span></a>
+  </div>
+
+  <div class="toc-group">
+    <div class="toc-group-label">Flotă</div>
+    <a class="toc-item" href="#masini"><span>03</span> Mașini<span class="toc-dots"></span></a>
+    <a class="toc-item" href="#remorci"><span>04</span> Remorci<span class="toc-dots"></span></a>
+    <a class="toc-item" href="#documente"><span>05</span> Documente<span class="toc-dots"></span></a>
+    <a class="toc-item" href="#remindere"><span>06</span> Remindere<span class="toc-dots"></span></a>
+  </div>
+
+  <div class="toc-group">
+    <div class="toc-group-label">Operațional</div>
+    <a class="toc-item" href="#curse"><span>07</span> Curse<span class="toc-dots"></span></a>
+    <a class="toc-item" href="#bursa"><span>08</span> Bursă<span class="toc-dots"></span></a>
+    <a class="toc-item" href="#crm"><span>09</span> CRM — Comenzi Email<span class="toc-dots"></span></a>
+    <a class="toc-item" href="#wialon"><span>10</span> Wialon GPS<span class="toc-dots"></span></a>
+  </div>
+
+  <div class="toc-group">
+    <div class="toc-group-label">Costuri &amp; Stocuri</div>
+    <a class="toc-item" href="#alimentari"><span>11</span> Alimentări<span class="toc-dots"></span></a>
+    <a class="toc-item" href="#adblue"><span>12</span> Stoc Adblue<span class="toc-dots"></span></a>
+    <a class="toc-item" href="#gestiune"><span>13</span> Gestiune Piese<span class="toc-dots"></span></a>
+    <a class="toc-item" href="#cheltuieli"><span>14</span> Cheltuieli Administrative<span class="toc-dots"></span></a>
+  </div>
+
+  <div class="toc-group">
+    <div class="toc-group-label">Mentenanță &amp; Tahograf</div>
+    <a class="toc-item" href="#mentenanta"><span>15</span> Mentenanță (Fișe garaj)<span class="toc-dots"></span></a>
+    <a class="toc-item" href="#intretinere"><span>16</span> Întreținere Auto<span class="toc-dots"></span></a>
+    <a class="toc-item" href="#intretinere-remorci"><span>17</span> Întreținere Remorci<span class="toc-dots"></span></a>
+    <a class="toc-item" href="#tahograf"><span>18</span> Tahograf &amp; Carduri<span class="toc-dots"></span></a>
+  </div>
+
+  <div class="toc-group">
+    <div class="toc-group-label">Financiar &amp; HR</div>
+    <a class="toc-item" href="#dashboard-fin"><span>19</span> Dashboard Financiar<span class="toc-dots"></span></a>
+    <a class="toc-item" href="#salarii"><span>20</span> Salarii<span class="toc-dots"></span></a>
+    <a class="toc-item" href="#devize"><span>21</span> Devize<span class="toc-dots"></span></a>
+    <a class="toc-item" href="#facturi"><span>22</span> Facturi<span class="toc-dots"></span></a>
+    <a class="toc-item" href="#angajati"><span>23</span> Angajați<span class="toc-dots"></span></a>
+  </div>
+
+  <div class="toc-group">
+    <div class="toc-group-label">Administrare</div>
+    <a class="toc-item" href="#arhiva"><span>24</span> Arhivă (Birocrație)<span class="toc-dots"></span></a>
+    <a class="toc-item" href="#formulare"><span>25</span> Formulare<span class="toc-dots"></span></a>
+    <a class="toc-item" href="#numere"><span>26</span> Numere de Înregistrare<span class="toc-dots"></span></a>
+    <a class="toc-item" href="#loguri"><span>27</span> Loguri Sistem<span class="toc-dots"></span></a>
+    <a class="toc-item" href="#admin"><span>28</span> Administrare Utilizatori<span class="toc-dots"></span></a>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     BRIEF
+═══════════════════════════════════════ -->
+<div class="content brief-section page-break" id="brief">
+  <div class="section-label">Secțiunea 01</div>
+  <h2 class="section-title">Brief Aplicație</h2>
+
+  <p>
+    <strong>Flota Transport</strong> este o platformă web de gestiune integrată destinată companiilor de transport rutier.
+    Aceasta centralizează toate procesele operaționale — de la urmărirea flotei de vehicule și gestionarea curselor,
+    până la contabilitate operațională, salarii și managementul personalului — într-o singură interfață accesibilă
+    din orice browser, fără instalare locală.
+  </p>
+
+  <h4>Obiective principale</h4>
+  <ul style="padding-left:18px;margin-bottom:12px;font-size:9.5pt;">
+    <li style="margin-bottom:4px;">Eliminarea evidenței pe hârtie sau în spreadsheet-uri disparate</li>
+    <li style="margin-bottom:4px;">Alerte automate pentru documente și scadențe (ITP, RCA, tahograf, rovinieta)</li>
+    <li style="margin-bottom:4px;">Vizibilitate în timp real asupra costurilor per camion și per cursă</li>
+    <li style="margin-bottom:4px;">Urmărire GPS integrată prin Wialon (km live, sincronizare automată)</li>
+    <li style="margin-bottom:4px;">Raportare financiară: profit net, costuri defalcate, exporturi Excel/PDF</li>
+    <li style="margin-bottom:4px;">Management complet al personalului: angajați, salarii, concedii, amenzi</li>
+  </ul>
+
+  <h4>Arhitectură tehnică</h4>
+  <table class="doc-table">
+    <tr>
+      <th>Component</th>
+      <th>Tehnologie</th>
+      <th>Detalii</th>
+    </tr>
+    <tr>
+      <td>Backend</td>
+      <td>PHP 8.2</td>
+      <td>MVC simplu, fără framework extern</td>
+    </tr>
+    <tr>
+      <td>Bază de date</td>
+      <td>MySQL 8 (MariaDB)</td>
+      <td>~30 tabele, relații FK, indecși pe câmpuri de filtrare</td>
+    </tr>
+    <tr>
+      <td>Frontend</td>
+      <td>Tailwind CSS + CSS custom</td>
+      <td>Responsive (mobil + desktop), teme multiple, stil Classic/Modern</td>
+    </tr>
+    <tr>
+      <td>Server</td>
+      <td>Apache / XAMPP</td>
+      <td>Windows Server, acces LAN + VPN</td>
+    </tr>
+    <tr>
+      <td>GPS</td>
+      <td>Wialon API</td>
+      <td>Sincronizare km live, auto-refresh la 15 min</td>
+    </tr>
+    <tr>
+      <td>Email / CRM</td>
+      <td>IMAP PHP</td>
+      <td>Citire automată inbox, extragere comenzi</td>
+    </tr>
+    <tr>
+      <td>Export</td>
+      <td>FPDF + PhpSpreadsheet</td>
+      <td>PDF și Excel pentru curse, salarii, devize, statistici</td>
+    </tr>
+  </table>
+
+  <h4>Module principale</h4>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:8px 0;">
+    <div style="font-size:8.5pt;background:var(--bg-light);border:1px solid var(--border);border-radius:4px;padding:6px 10px;">🚛 Flotă vehicule</div>
+    <div style="font-size:8.5pt;background:var(--bg-light);border:1px solid var(--border);border-radius:4px;padding:6px 10px;">📦 Curse &amp; Bursă</div>
+    <div style="font-size:8.5pt;background:var(--bg-light);border:1px solid var(--border);border-radius:4px;padding:6px 10px;">⛽ Alimentări &amp; Costuri</div>
+    <div style="font-size:8.5pt;background:var(--bg-light);border:1px solid var(--border);border-radius:4px;padding:6px 10px;">🔧 Mentenanță</div>
+    <div style="font-size:8.5pt;background:var(--bg-light);border:1px solid var(--border);border-radius:4px;padding:6px 10px;">⏱ Tahograf</div>
+    <div style="font-size:8.5pt;background:var(--bg-light);border:1px solid var(--border);border-radius:4px;padding:6px 10px;">📊 Financiar</div>
+    <div style="font-size:8.5pt;background:var(--bg-light);border:1px solid var(--border);border-radius:4px;padding:6px 10px;">🧍 HR &amp; Salarii</div>
+    <div style="font-size:8.5pt;background:var(--bg-light);border:1px solid var(--border);border-radius:4px;padding:6px 10px;">📬 CRM Email</div>
+    <div style="font-size:8.5pt;background:var(--bg-light);border:1px solid var(--border);border-radius:4px;padding:6px 10px;">🛰 GPS Wialon</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     ROLURI
+═══════════════════════════════════════ -->
+<div class="content page-break" id="roluri">
+  <div class="section-label">Secțiunea 02</div>
+  <h2 class="section-title">Roluri și Permisiuni</h2>
+
+  <p>Aplicația implementează un sistem de control al accesului bazat pe roluri (RBAC).
+  Fiecare utilizator are un singur rol care determină ce module și funcționalități poate accesa.</p>
+
+  <div class="role-grid">
+    <div class="role-card">
+      <h4><span class="role-dot" style="background:#C9A84C"></span> Administrator</h4>
+      <ul>
+        <li>Vede și modifică tot ce există în aplicație</li>
+        <li>Adaugă și șterge utilizatori</li>
+        <li>Accesează rapoartele financiare și salariile</li>
+        <li>Vede istoricul complet al activității</li>
+        <li>Configurează setările aplicației</li>
+      </ul>
+    </div>
+    <div class="role-card">
+      <h4><span class="role-dot" style="background:#3B82F6"></span> Secretară / Dispecer</h4>
+      <ul>
+        <li>Introduce și gestionează curse și bursă</li>
+        <li>Vede informațiile despre vehicule</li>
+        <li>Gestionează documentele și actele</li>
+        <li>Procesează comenzile din email (CRM)</li>
+        <li>Nu vede date financiare sau salarii</li>
+      </ul>
+    </div>
+    <div class="role-card">
+      <h4><span class="role-dot" style="background:#10B981"></span> Mecanic</h4>
+      <ul>
+        <li>Introduce fișe de garaj și reparații</li>
+        <li>Gestionează întreținerea vehiculelor</li>
+        <li>Vede lista mașinilor și remorcilor</li>
+        <li>Nu vede curse, costuri sau date financiare</li>
+      </ul>
+    </div>
+    <div class="role-card">
+      <h4><span class="role-dot" style="background:#6B7280"></span> Utilizator</h4>
+      <ul>
+        <li>Introduce alimentări, consum adblue</li>
+        <li>Gestionează tahograful și cardurile</li>
+        <li>Vede documente și remindere</li>
+        <li>Nu vede date financiare sau salarii</li>
+      </ul>
+    </div>
+  </div>
+
+  <h4>Matrice de acces pe module</h4>
+  <table class="doc-table">
+    <thead>
+      <tr>
+        <th>Modul</th>
+        <th>Admin</th>
+        <th>Secretară</th>
+        <th>Mecanic</th>
+        <th>Standard</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Mașini / Remorci</td><td>✓ Acces complet</td><td>Doar vizualizare</td><td>Doar vizualizare</td><td>Doar vizualizare</td></tr>
+      <tr><td>Documente / Remindere</td><td>✓ Acces complet</td><td>✓ Acces complet</td><td>Doar vizualizare</td><td>✓ Acces complet</td></tr>
+      <tr><td>Curse</td><td>✓ Acces complet</td><td>✓ Acces complet</td><td>—</td><td>—</td></tr>
+      <tr><td>Bursă</td><td>✓ Acces complet</td><td>✓ Acces complet</td><td>—</td><td>—</td></tr>
+      <tr><td>CRM Email</td><td>✓ Acces complet</td><td>✓ Acces complet</td><td>—</td><td>—</td></tr>
+      <tr><td>Alimentări</td><td>✓ Acces complet</td><td>—</td><td>—</td><td>✓ Acces complet</td></tr>
+      <tr><td>Gestiune / Adblue</td><td>✓ Acces complet</td><td>—</td><td>—</td><td>✓ Acces complet</td></tr>
+      <tr><td>Cheltuieli Admin</td><td>✓ Acces complet</td><td>—</td><td>—</td><td>✓ Acces complet</td></tr>
+      <tr><td>Mentenanță / Întreținere</td><td>✓ Acces complet</td><td>—</td><td>✓ Acces complet</td><td>Doar vizualizare</td></tr>
+      <tr><td>Tahograf</td><td>✓ Acces complet</td><td>—</td><td>—</td><td>✓ Acces complet</td></tr>
+      <tr><td>Dashboard Financiar</td><td>✓ Acces complet</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr><td>Salarii</td><td>✓ Acces complet</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr><td>Devize / Facturi</td><td>✓ Acces complet</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr><td>Angajați</td><td>✓ Acces complet</td><td>Doar vizualizare</td><td>—</td><td>—</td></tr>
+      <tr><td>Arhivă / Formulare</td><td>✓ Acces complet</td><td>✓ Acces complet</td><td>—</td><td>Doar vizualizare</td></tr>
+      <tr><td>Loguri / Administrare</td><td>✓ Acces complet</td><td>—</td><td>—</td><td>—</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ═══════════════════════════════════════
+     MODUL: MAȘINI
+═══════════════════════════════════════ -->
+<div class="content page-break" id="masini">
+  <div class="section-label">Secțiunea 03 — Flotă</div>
+  <h2 class="section-title">Mașini</h2>
+
+  <div class="module-section">
+    <div class="module-header">
+      <div class="module-icon">🚛</div>
+      <div class="module-info">
+        <h3>Gestiune Camioane</h3>
+        <p class="module-desc">Evidența completă a flotei de camioane: date tehnice, acte, km, daune, CMR-uri</p>
+      </div>
+    </div>
+    <div class="module-body">
+      <p>Modulul <strong>Mașini</strong> este registrul central al flotei. Fiecare camion are o fișă cu date tehnice,
+      documente de expirare și istoric de activitate. Km sunt actualizați automat din GPS (Wialon) sau manual din
+      fișier XLS exportat.</p>
+
+      <h4>Date gestionate per camion</h4>
+      <table class="doc-table">
+        <tr><th>Câmp</th><th>Descriere</th></tr>
+        <tr><td>Număr înmatriculare</td><td>Identificatorul unic al vehiculului</td></tr>
+        <tr><td>Marcă / Model / An</td><td>Date tehnice de bază</td></tr>
+        <tr><td>Serie șasiu / Motor</td><td>Identificare legală</td></tr>
+        <tr><td>Km curenți</td><td>Actualizați din GPS sau XLS</td></tr>
+        <tr><td>RCA / ITP / Rovinieta / CASCO</td><td>Date expirare cu alertă automată</td></tr>
+        <tr><td>Tahograf expirare</td><td>Alertă scadență calibrare</td></tr>
+        <tr><td>Copie conformă / Autorizație DN1</td><td>Documente obligatorii transport</td></tr>
+        <tr><td>Contract (expirare)</td><td>Contract leasing sau proprietate</td></tr>
+      </table>
+
+      <h4>Sub-module</h4>
+      <ul style="font-size:9.5pt;padding-left:18px;">
+        <li><strong>CMR-uri</strong> — atașare și vizualizare documente de transport</li>
+        <li><strong>Daune</strong> — înregistrare incidente, fotografii, costuri reparații</li>
+        <li><strong>Sync Wialon</strong> — actualizare km live din platforma GPS</li>
+        <li><strong>Sync XLS</strong> — import km din export manual GPS</li>
+      </ul>
+
+      <h4>Cum se adaugă un camion</h4>
+      <ol class="steps">
+        <li>Click <em>+ Adaugă camion</em> (vizibil doar pentru Admin)</li>
+        <li>Completați datele tehnice: nr. înmatriculare, marcă, model, an, serie</li>
+        <li>Introduceți datele de expirare pentru acte (ITP, RCA, rovinieta etc.)</li>
+        <li>Salvați — camionul apare imediat în lista și în Remindere</li>
+      </ol>
+
+      <div class="callout info">
+        Km curenți se actualizează automat la fiecare 15 minute dacă sincronizarea Wialon este activă.
+        Butonul <strong>Sync acum</strong> forțează actualizarea imediată.
+      </div>
+    </div>
+  </div>
+
+<!-- REMORCI -->
+  <div class="module-section" id="remorci" style="margin-top:30px;">
+    <div class="module-header">
+      <div class="module-icon">🛞</div>
+      <div class="module-info">
+        <h3>Remorci</h3>
+        <p class="module-desc">Flotă remorci cu documente și expirări</p>
+      </div>
+    </div>
+    <div class="module-body">
+      <p>Similar cu modulul Mașini, gestionează remorcile companiei. Câmpurile urmărite includ
+      numărul de înmatriculare, RCA, ITP, rovinieta și data expirării contractului.
+      Remorcile apar în Remindere alături de camioane.</p>
+
+      <h4>Operațiuni disponibile</h4>
+      <div class="legend">
+        <span class="chip chip-green">➕ Adăugare</span>
+        <span class="chip chip-green">✏️ Editare</span>
+        <span class="chip chip-green">👁 Vizualizare</span>
+        <span class="chip chip-red">🗑 Ștergere (Admin)</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     DOCUMENTE & REMINDERE
+═══════════════════════════════════════ -->
+<div class="content page-break" id="documente">
+  <div class="section-label">Secțiunile 05 – 06</div>
+  <h2 class="section-title">Documente &amp; Remindere</h2>
+
+  <div class="module-section">
+    <div class="module-header">
+      <div class="module-icon">📄</div>
+      <div class="module-info">
+        <h3>Documente Vehicule</h3>
+        <p class="module-desc">Registru documente cu urmărire expirări și cod culoare</p>
+      </div>
+    </div>
+    <div class="module-body">
+      <p>Modulul <strong>Documente</strong> centralizează toate actele asociate camioanelor și remorcilor.
+      Lista este sortată automat după urgența expirării — documentele care expiră cel mai curând apar primele.</p>
+
+      <h4>Câmpuri document</h4>
+      <table class="doc-table">
+        <tr><th>Câmp</th><th>Descriere</th></tr>
+        <tr><td>Tip document</td><td>RCA, ITP, Rovinieta, CASCO, Autorizație etc.</td></tr>
+        <tr><td>Vehicul asociat</td><td>Camion sau remorcă (dropdown)</td></tr>
+        <tr><td>Data emitere / expirare</td><td>Calculul automat al zilelor rămase</td></tr>
+        <tr><td>Furnizor / Asigurător</td><td>Entitatea emitentă</td></tr>
+        <tr><td>Cost</td><td>Valoarea achitată</td></tr>
+        <tr><td>Observații</td><td>Note libere</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="module-section" id="remindere" style="margin-top:20px;">
+    <div class="module-header">
+      <div class="module-icon">🔔</div>
+      <div class="module-info">
+        <h3>Remindere</h3>
+        <p class="module-desc">Pagină centralizată cu toate scadențele din flotă</p>
+      </div>
+    </div>
+    <div class="module-body">
+      <p>Pagina <strong>Remindere</strong> agregă <em>automat</em> toate expirările din aplicație:
+      acte vehicule, carduri tahograf, întreținere periodică. Nu necesită introducere separată —
+      datele vin din celelalte module.</p>
+
+      <h4>Cod culoare rânduri</h4>
+      <div class="legend">
+        <span class="chip chip-red">Roșu închis — Expirat / Azi</span>
+        <span class="chip chip-orange">Roșu deschis — Sub 7 zile</span>
+        <span class="chip" style="background:#FEF9C3;color:#713F12;">Galben — Sub 30 zile</span>
+        <span class="chip chip-gray">Fără culoare — OK</span>
+      </div>
+
+      <h4>Surse de date agregate</h4>
+      <ul style="font-size:9.5pt;padding-left:18px;">
+        <li>Câmpuri expirare din fișa fiecărui camion (RCA, ITP, rovinieta, CASCO, tahograf, DN1)</li>
+        <li>Câmpuri expirare din fișa fiecărei remorci</li>
+        <li>Tabelul Documente (documente adiționale cu dată expirare)</li>
+        <li>Carduri tahograf șoferi (data următoarei descărcări)</li>
+        <li>Întreținere auto (data și km următori)</li>
+      </ul>
+
+      <div class="callout">
+        Reminderele pot fi trimise automat pe WhatsApp printr-un cron job configurat pe server
+        (<code>cron_whatsapp_daily.php</code>).
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     CURSE
+═══════════════════════════════════════ -->
+<div class="content page-break" id="curse">
+  <div class="section-label">Secțiunea 07 — Operațional</div>
+  <h2 class="section-title">Curse</h2>
+
+  <div class="module-section">
+    <div class="module-header">
+      <div class="module-icon">📦</div>
+      <div class="module-info">
+        <h3>Management Curse</h3>
+        <p class="module-desc">Înregistrare, urmărire și confirmare curse de transport</p>
+      </div>
+    </div>
+    <div class="module-body">
+      <p>Modulul <strong>Curse</strong> este nucleul operațional al aplicației. Fiecare cursă înregistrează
+      datele complete de transport: vehicule, șoferi, rute, încasări și statusul de confirmare.</p>
+
+      <h4>Câmpuri principale cursă</h4>
+      <table class="doc-table">
+        <tr><th>Câmp</th><th>Descriere</th></tr>
+        <tr><td>Camion / Remorcă</td><td>Vehiculele implicate în cursă</td></tr>
+        <tr><td>Șofer</td><td>Selectat din lista angajaților activi</td></tr>
+        <tr><td>Dată plecare / sosire</td><td>Perioadă cursă</td></tr>
+        <tr><td>Locație plecare / destinație</td><td>Cu sugestii autocomplete</td></tr>
+        <tr><td>Km parcurși</td><td>Total cursă</td></tr>
+        <tr><td>Încasare (fără TVA / cu TVA)</td><td>Valoarea facturată clientului</td></tr>
+        <tr><td>TVA</td><td>Calcul automat bidirecțional</td></tr>
+        <tr><td>Status</td><td>În așteptare → Confirmată</td></tr>
+        <tr><td>Retur ambalaje</td><td>Flag toggle direct din listă</td></tr>
+      </table>
+
+      <h4>Funcționalități speciale</h4>
+      <ul style="font-size:9.5pt;padding-left:18px;">
+        <li><strong>Filtrare avansată</strong> — după șofer, camion, perioadă dată, status</li>
+        <li><strong>Export Excel</strong> — lista curentă sau selecție de curse</li>
+        <li><strong>Export PDF</strong> — fișă cursă printabilă (CMR sumar)</li>
+        <li><strong>Statistici șoferi</strong> — raport performanță, km, încasări per șofer</li>
+        <li><strong>Import GPS</strong> — import km din fișier GPS extern</li>
+        <li><strong>Confirmare</strong> — marcare cursă ca finalizată și facturată</li>
+      </ul>
+
+      <h4>Cum se adaugă o cursă</h4>
+      <ol class="steps">
+        <li>Click <em>+ Adaugă cursă</em> din lista de curse</li>
+        <li>Selectați camionul, remorca și șoferul</li>
+        <li>Completați datele de rută: locații, km, date</li>
+        <li>Introduceți încasarea (cu sau fără TVA — calculul e automat)</li>
+        <li>Salvați — cursa apare cu status <em>În așteptare</em></li>
+        <li>După finalizare, apăsați <em>Confirmă</em> pentru a marca cursa ca închisă</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     BURSĂ
+═══════════════════════════════════════ -->
+<div class="content page-break" id="bursa">
+  <div class="section-label">Secțiunea 08 — Operațional</div>
+  <h2 class="section-title">Bursă</h2>
+
+  <div class="module-section">
+    <div class="module-header">
+      <div class="module-icon">📦</div>
+      <div class="module-info">
+        <h3>Curse Bursă Transport</h3>
+        <p class="module-desc">Gestiune curse din bursa de transport, cu locații multiple și documente atașate</p>
+      </div>
+    </div>
+    <div class="module-body">
+      <p>Modulul <strong>Bursă</strong> gestionează cursele mai complexe, obținute prin burse de transport
+      (cum ar fi TimoCom, Trans.eu), unde o singură cursă poate include multiple puncte de încărcare/descărcare,
+      fiecare cu propriul număr de comandă și propria încasare.</p>
+
+      <h4>Structura unei curse bursă</h4>
+      <ul style="font-size:9.5pt;padding-left:18px;">
+        <li><strong>Header</strong>: camion, remorcă, șofer, tip cursă, perioadă, status facturare</li>
+        <li><strong>Locații multiple</strong>: fiecare locație are adresă, km gol, km cursă, număr comandă, încasare</li>
+        <li><strong>Documente atașate</strong>: CMR-uri, confirmare livrare, alte acte per cursă</li>
+      </ul>
+
+      <h4>Funcționalități</h4>
+      <ul style="font-size:9.5pt;padding-left:18px;">
+        <li>Filtrare după șofer, camion, tip cursă, perioadă, status facturare, număr comandă</li>
+        <li>Export Excel (lista sau statistici)</li>
+        <li>Export PDF fișă cursă</li>
+        <li>Statistici detaliate per șofer cu export CSV/PDF</li>
+        <li>Marcare ca facturat (cu bifă vizuală în tabel)</li>
+        <li>Sugestii autocomplete pentru locații (reutilizare adrese anterioare)</li>
+      </ul>
+
+      <div class="callout info">
+        Totalul km și totalul încasărilor se calculează automat din suma locațiilor. Modificările la
+        locații individuale se reflectă instant în totaluri.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     CRM + WIALON
+═══════════════════════════════════════ -->
+<div class="content page-break" id="crm">
+  <div class="section-label">Secțiunile 09 – 10 — Operațional</div>
+  <h2 class="section-title">CRM &amp; Wialon GPS</h2>
+
+  <div class="module-section">
+    <div class="module-header">
+      <div class="module-icon">📬</div>
+      <div class="module-info">
+        <h3>CRM — Comenzi Email</h3>
+        <p class="module-desc">Citire automată inbox, extragere și gestionare comenzi de transport</p>
+      </div>
+    </div>
+    <div class="module-body">
+      <p>Modulul <strong>CRM</strong> se conectează la o adresă de email configurată și citește automat
+      emailurile cu comenzi de transport. Fiecare email este analizat și transformat într-o comandă structurată
+      care poate fi confirmată sau respinsă.</p>
+
+      <h4>Flux de lucru</h4>
+      <ol class="steps">
+        <li>Click <em>Verifică inbox</em> — aplicația citește emailurile noi prin IMAP</li>
+        <li>Comenzile extrase apar în tab-ul <em>În așteptare</em></li>
+        <li>Reviziuți detaliile comenzii (client, rută, date)</li>
+        <li>Apăsați <em>Confirmă</em> sau <em>Respinge</em></li>
+        <li>Comenzile confirmate pot fi transformate în curse Bursă</li>
+      </ol>
+
+      <h4>Filtrare comenzi</h4>
+      <div class="legend">
+        <span class="chip chip-orange">În așteptare</span>
+        <span class="chip chip-green">Confirmate</span>
+        <span class="chip chip-red">Respinse</span>
+        <span class="chip chip-gray">Toate</span>
+      </div>
+
+      <p>Badge-ul roșu din nav arată numărul de comenzi nerezolvate (în așteptare).</p>
+    </div>
+  </div>
+
+  <div class="module-section" id="wialon" style="margin-top:20px;">
+    <div class="module-header">
+      <div class="module-icon">🛰</div>
+      <div class="module-info">
+        <h3>Wialon GPS</h3>
+        <p class="module-desc">Integrare GPS pentru urmărire km live și sincronizare automată</p>
+      </div>
+    </div>
+    <div class="module-body">
+      <p>Wialon este platforma GPS utilizată pentru urmărirea în timp real a flotei.
+      Flota Transport se integrează cu API-ul Wialon pentru a prelua km curenți ai fiecărui camion
+      și a-i sincroniza automat în baza de date.</p>
+
+      <ul style="font-size:9.5pt;padding-left:18px;">
+        <li><strong>Auto-refresh</strong>: km sunt actualizați automat la fiecare 15 minute</li>
+        <li><strong>Sync manual</strong>: butonul <em>Sync acum</em> din pagina Mașini forțează actualizarea</li>
+        <li><strong>Sync XLS</strong>: alternativă prin import fișier exportat manual din Wialon</li>
+        <li><strong>Bara de stare</strong>: afișată în pagina Mașini cu status conexiune și ultima sincronizare</li>
+      </ul>
+
+      <p>Accesul direct la platforma Wialon este disponibil din meniu (link extern).</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     ALIMENTĂRI, ADBLUE, GESTIUNE, CHELTUIELI
+═══════════════════════════════════════ -->
+<div class="content page-break" id="alimentari">
+  <div class="section-label">Secțiunile 11 – 14 — Costuri &amp; Stocuri</div>
+  <h2 class="section-title">Alimentări, Adblue, Gestiune &amp; Cheltuieli</h2>
+
+  <div class="module-section">
+    <div class="module-header">
+      <div class="module-icon">⛽</div>
+      <div class="module-info">
+        <h3>Alimentări</h3>
+        <p class="module-desc">Registru alimentări combustibil, adblue pe card și freon pentru mașinile frigorifice</p>
+      </div>
+    </div>
+    <div class="module-body">
+      <p>Modulul <strong>Alimentări</strong> are trei tab-uri independente:
+      <strong>Carburant</strong> (motorină), <strong>Adblue pe card PECO</strong> și <strong>Freon / Frig</strong>.</p>
+
+      <h4>Câmpuri comune tuturor tipurilor</h4>
+      <table class="doc-table">
+        <tr><th>Câmp</th><th>Descriere</th></tr>
+        <tr><td>Data alimentare</td><td>Data efectuării bonului</td></tr>
+        <tr><td>Mașina</td><td>Camionul alimentat</td></tr>
+        <tr><td>Cantitate (litri)</td><td>Volumul alimentat</td></tr>
+        <tr><td>Preț/litru</td><td>Prețul unitar</td></tr>
+        <tr><td>Fără TVA</td><td>Valoare calculată: Total cu TVA − TVA</td></tr>
+        <tr><td>TVA</td><td>Valoarea taxei (dacă există bon cu TVA)</td></tr>
+        <tr><td>Cu TVA</td><td>Totalul de pe bon</td></tr>
+        <tr><td>Km bord</td><td>Km la momentul alimentării (opțional)</td></tr>
+        <tr><td>Observații / PECO</td><td>Stație sau note</td></tr>
+      </table>
+
+      <h4>Funcționalitate TVA bidirecțională</h4>
+      <p>La adăugarea unei alimentări, puteți introduce fie valoarea cu TVA (și TVA se calculează automat),
+      fie valoarea fără TVA (și totalul cu TVA se calculează automat). Rata TVA implicită este 19%.</p>
+
+      <h4>Filtre cu persistență sesiune</h4>
+      <p>Filtrele (mașina, interval de date) sunt reținute în sesiunea PHP. La adăugarea unei noi
+      alimentări și revenirea în listă, filtrele rămân aplicate. Butonul <em>Reset</em> le șterge.</p>
+    </div>
+  </div>
+
+  <div class="module-section" id="adblue" style="margin-top:20px;">
+    <div class="module-header">
+      <div class="module-icon">💧</div>
+      <div class="module-info">
+        <h3>Stoc Adblue</h3>
+        <p class="module-desc">Gestiune rezervor de adblue propriu: intrări stoc și consum per mașină</p>
+      </div>
+    </div>
+    <div class="module-body">
+      <p>Separat de alimentările pe card, modulul <strong>Stoc Adblue</strong> gestionează rezervorul
+      de adblue din baza companiei. Urmărește intrările (aprovizionare) și ieșirile (distribuire la camioane)
+      pentru a calcula stocul curent.</p>
+      <ul style="font-size:9.5pt;padding-left:18px;">
+        <li><strong>Adăugare stoc</strong>: aprovizionare (litri, preț, dată, furnizor)</li>
+        <li><strong>Consum per mașină</strong>: câte litri s-au distribuit fiecărui camion</li>
+        <li><strong>Stoc curent</strong>: calculat automat (total intrări − total ieșiri)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="module-section" id="gestiune" style="margin-top:20px;">
+    <div class="module-header">
+      <div class="module-icon">📦</div>
+      <div class="module-info">
+        <h3>Gestiune Piese &amp; Consumabile</h3>
+        <p class="module-desc">Stoc piese de schimb și consumabile cu prețuri și mișcări</p>
+      </div>
+    </div>
+    <div class="module-body">
+      <p>Modulul <strong>Gestiune</strong> ține evidența pieselor de schimb și consumabilelor din magazie.
+      Fiecare produs are stoc curent, preț și istoric de mișcări.</p>
+      <h4>Funcționalități</h4>
+      <ul style="font-size:9.5pt;padding-left:18px;">
+        <li>Filtrare după nume, stoc (zero / pozitiv) și interval de preț</li>
+        <li>Sortare după nume, preț sau stoc</li>
+        <li>Adăugare intrări în stoc (aprovizionare)</li>
+        <li>Vizualizare prețuri istorice per produs</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="module-section" id="cheltuieli" style="margin-top:20px;">
+    <div class="module-header">
+      <div class="module-icon">📌</div>
+      <div class="module-info">
+        <h3>Cheltuieli Administrative</h3>
+        <p class="module-desc">Cheltuieli fixe și recurente ale companiei (chirii, utilități, asigurări)</p>
+      </div>
+    </div>
+    <div class="module-body">
+      <p>Înregistrează cheltuielile care nu sunt direct legate de un vehicul: chirie sediu, utilități,
+      abonamente software, asigurări firmă, taxe. Suportă cheltuieli recurente (generate automat lunar).</p>
+      <table class="doc-table">
+        <tr><th>Câmp</th><th>Descriere</th></tr>
+        <tr><td>Data cheltuielii</td><td>Când a fost efectuată</td></tr>
+        <tr><td>Categorie</td><td>Tip cheltuială</td></tr>
+        <tr><td>Descriere</td><td>Detalii</td></tr>
+        <tr><td>Valoare</td><td>Suma în lei</td></tr>
+        <tr><td>Recurentă</td><td>Dacă se repetă lunar (generare automată prin cron)</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     MENTENANȚĂ & ÎNTREȚINERE
+═══════════════════════════════════════ -->
+<div class="content page-break" id="mentenanta">
+  <div class="section-label">Secțiunile 15 – 17 — Mentenanță</div>
+  <h2 class="section-title">Mentenanță &amp; Întreținere</h2>
+
+  <div class="module-section">
+    <div class="module-header">
+      <div class="module-icon">🛠</div>
+      <div class="module-info">
+        <h3>Mentenanță — Fișe Garaj</h3>
+        <p class="module-desc">Fișe de intervenție garaj: reparații, costuri piese și manoperă</p>
+      </div>
+    </div>
+    <div class="module-body">
+      <p>Modulul <strong>Mentenanță</strong> înregistrează fiecare intervenție efectuată în garaj.
+      O fișă poate fi pentru un camion sau o remorcă și include piesele consumate din stoc și costul manoperei.</p>
+
+      <h4>Structura unei fișe</h4>
+      <table class="doc-table">
+        <tr><th>Câmp</th><th>Descriere</th></tr>
+        <tr><td>Data intervenției</td><td>Când s-a efectuat lucrarea</td></tr>
+        <tr><td>Vehicul</td><td>Camion sau remorcă</td></tr>
+        <tr><td>Descriere lucrare</td><td>Ce s-a reparat / înlocuit</td></tr>
+        <tr><td>Km la intervenție</td><td>Rulaj în momentul reparației</td></tr>
+        <tr><td>Piese consumate</td><td>Selectate din stocul Gestiune</td></tr>
+        <tr><td>Cost manoperă</td><td>Tarif service sau intern</td></tr>
+        <tr><td>Total cost</td><td>Piese + manoperă</td></tr>
+        <tr><td>Observații</td><td>Note suplimentare</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="module-section" id="intretinere" style="margin-top:20px;">
+    <div class="module-header">
+      <div class="module-icon">🧰</div>
+      <div class="module-info">
+        <h3>Întreținere Auto &amp; Remorci</h3>
+        <p class="module-desc">Planificare și urmărire revizii periodice cu alerte km și dată</p>
+      </div>
+    </div>
+    <div class="module-body">
+      <p>Modulul <strong>Întreținere</strong> (Auto și Remorci) gestionează reviziile periodice planificate:
+      schimb ulei, discuri, plăcuțe, anvelope etc. Fiecare intervenție are un interval de km și/sau dată
+      la care trebuie repetată.</p>
+
+      <h4>Categorii urmărite</h4>
+      <div class="legend">
+        <span class="chip chip-gray">Ulei motor</span>
+        <span class="chip chip-gray">Ulei cutie</span>
+        <span class="chip chip-gray">Discuri frână</span>
+        <span class="chip chip-gray">Plăcuțe frână</span>
+        <span class="chip chip-gray">Anvelope</span>
+      </div>
+
+      <h4>Bară de progres km</h4>
+      <p>Fiecare intrare afișează o bară de progres care arată cât din intervalul de km s-a parcurs
+      față de ultima intervenție. La 100% — intervenția este scadentă.</p>
+
+      <h4>Cod culoare rânduri</h4>
+      <div class="legend">
+        <span class="chip chip-red">Roșu — Depășit / Urgent</span>
+        <span class="chip chip-orange">Portocaliu — Apropiat</span>
+        <span class="chip chip-green">Verde — OK</span>
+      </div>
+
+      <h4>Remindere automate</h4>
+      <p>Secțiunea <em>Remindere Întreținere</em> afișează toate intervențiile care se apropie de scadență,
+      centralizat, fără să fie nevoie să parcurgeți vehiculele individual.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     TAHOGRAF
+═══════════════════════════════════════ -->
+<div class="content page-break" id="tahograf">
+  <div class="section-label">Secțiunea 18 — Tahograf</div>
+  <h2 class="section-title">Tahograf &amp; Carduri</h2>
+
+  <div class="module-section">
+    <div class="module-header">
+      <div class="module-icon">⏱</div>
+      <div class="module-info">
+        <h3>Carduri Tahograf &amp; Tahografe</h3>
+        <p class="module-desc">Urmărire descărcări carduri șoferi și calibrare tahografe</p>
+      </div>
+    </div>
+    <div class="module-body">
+      <p>Modulul <strong>Tahograf</strong> are două secțiuni: <strong>Carduri</strong> (carduri de șofer)
+      și <strong>Tahografe</strong> (dispozitivele instalate pe camioane).</p>
+
+      <h4>Carduri Tahograf — Câmpuri</h4>
+      <table class="doc-table">
+        <tr><th>Câmp</th><th>Descriere</th></tr>
+        <tr><td>Șofer</td><td>Numele șoferului (legat la lista angajați)</td></tr>
+        <tr><td>Ultima descărcare</td><td>Data ultimei descărcări efectuate</td></tr>
+        <tr><td>Următoarea descărcare</td><td>Termenul limită (legal: 28 zile)</td></tr>
+        <tr><td>Zile rămase</td><td>Calculat automat, cu cod culoare</td></tr>
+        <tr><td>Observații</td><td>Note</td></tr>
+      </table>
+
+      <h4>Funcționalitate specială</h4>
+      <p>Cardurile asociate angajaților inactivi (concediați, în concediu) sunt marcate distinct
+      și sortate la finalul listei, pentru a nu distrage atenția de la șoferii activi.</p>
+
+      <h4>Tahografe</h4>
+      <p>Similar cu Cardurile, dar pentru dispozitivele din camioane. Urmărește ultima calibrare
+      și data calibrării următoare (legal: 2 ani). Alertele apar și în pagina Remindere.</p>
+
+      <h4>Remindere Tahograf</h4>
+      <p>Secțiune separată care afișează toate cardurile și tahografele ce expiră în curând,
+      sortate după urgență.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     FINANCIAR
+═══════════════════════════════════════ -->
+<div class="content page-break" id="dashboard-fin">
+  <div class="section-label">Secțiunile 19 – 22 — Financiar</div>
+  <h2 class="section-title">Dashboard Financiar, Salarii &amp; Documente</h2>
+
+  <div class="module-section">
+    <div class="module-header">
+      <div class="module-icon">📊</div>
+      <div class="module-info">
+        <h3>Dashboard Financiar</h3>
+        <p class="module-desc">Raportare profit net, costuri defalcate, grafice și export (doar Admin)</p>
+      </div>
+    </div>
+    <div class="module-body">
+      <p>Dashboard-ul financiar oferă o imagine completă a situației economice a flotei pe orice interval
+      de timp și per camion selectat. Datele sunt agregate din toate modulele de costuri și venituri.</p>
+
+      <h4>Date calculate</h4>
+      <table class="doc-table">
+        <tr><th>Indicator</th><th>Sursă date</th></tr>
+        <tr><td>Venituri din curse</td><td>Modulul Curse (confirmate)</td></tr>
+        <tr><td>Venituri din bursă</td><td>Modulul Bursă</td></tr>
+        <tr><td>Cost combustibil</td><td>Alimentări carburant</td></tr>
+        <tr><td>Cost Adblue</td><td>Alimentări adblue + stoc</td></tr>
+        <tr><td>Cost mentenanță</td><td>Fișe garaj + piese gestiune</td></tr>
+        <tr><td>Cost documente (acte)</td><td>Modulul Documente</td></tr>
+        <tr><td>Cheltuieli admin</td><td>Cheltuieli administrative</td></tr>
+        <tr><td>Profit net estimat</td><td>Venituri − Totalul costuri</td></tr>
+      </table>
+
+      <h4>Filtre disponibile</h4>
+      <ul style="font-size:9.5pt;padding-left:18px;">
+        <li>Interval de date (start — end)</li>
+        <li>Selecție camioane individuale sau toate</li>
+      </ul>
+
+      <h4>Exporturi</h4>
+      <div class="legend">
+        <span class="chip chip-green">Export Excel</span>
+        <span class="chip chip-red">Export PDF</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="module-section" id="salarii" style="margin-top:20px;">
+    <div class="module-header">
+      <div class="module-icon">💼</div>
+      <div class="module-info">
+        <h3>Salarii</h3>
+        <p class="module-desc">Fluturași de salariu, evidență plăți, statistici (doar Admin)</p>
+      </div>
+    </div>
+    <div class="module-body">
+      <p>Modulul <strong>Salarii</strong> generează fluturași de salariu și ține evidența plăților.
+      Fiecare flutuaș conține defalcarea completă: brut, contribuții, net, bonusuri.</p>
+      <ul style="font-size:9.5pt;padding-left:18px;">
+        <li>Generare PDF flutuaș printabil per angajat/lună</li>
+        <li>Marcare ca achitat (cu data și modalitate de plată)</li>
+        <li>Statistici plată per lună / angajat</li>
+        <li>Export PDF lista salariilor</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="module-section" id="devize" style="margin-top:20px;">
+    <div class="module-header">
+      <div class="module-icon">📄</div>
+      <div class="module-info">
+        <h3>Devize</h3>
+        <p class="module-desc">Calcul devize de ofertă pentru clienți, cu generare PDF</p>
+      </div>
+    </div>
+    <div class="module-body">
+      <p>Crearea ofertelor de preț structurate pentru servicii de transport.
+      Fiecare deviz conține linii de servicii cu cantitate, preț unitar și total.
+      Se generează PDF-ul ofertei direct din aplicație.</p>
+    </div>
+  </div>
+
+  <div class="module-section" id="facturi" style="margin-top:20px;">
+    <div class="module-header">
+      <div class="module-icon">🧾</div>
+      <div class="module-info">
+        <h3>Facturi</h3>
+        <p class="module-desc">Emitere și gestiune facturi cu categorii și descărcare PDF</p>
+      </div>
+    </div>
+    <div class="module-body">
+      <p>Modulul <strong>Facturi</strong> gestionează facturile emise de companie.
+      Facturile sunt organizate pe categorii, pot fi descărcate ca PDF și au evidența plăților.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     ANGAJAȚI
+═══════════════════════════════════════ -->
+<div class="content page-break" id="angajati">
+  <div class="section-label">Secțiunea 23 — HR</div>
+  <h2 class="section-title">Angajați</h2>
+
+  <div class="module-section">
+    <div class="module-header">
+      <div class="module-icon">🧍</div>
+      <div class="module-info">
+        <h3>Evidență Personal</h3>
+        <p class="module-desc">Dosare angajați, contracte, concedii, amenzi, daune și documente</p>
+      </div>
+    </div>
+    <div class="module-body">
+      <p>Modulul <strong>Angajați</strong> centralizează toate informațiile despre personalul companiei.
+      Fiecare angajat are un dosar complet cu date personale, documente, istoricul de concedii și incidente.</p>
+
+      <h4>Fișa angajatului include</h4>
+      <table class="doc-table">
+        <tr><th>Secțiune</th><th>Date gestionate</th></tr>
+        <tr><td>Date personale</td><td>Nume, CNP, adresă, telefon, email</td></tr>
+        <tr><td>Date angajare</td><td>Data angajare, funcție, departament, salariu brut</td></tr>
+        <tr><td>Status</td><td>Activ / Inactiv (cu dată și motiv încetare)</td></tr>
+        <tr><td>Concedii</td><td>Cereri concediu cu perioadă și tip (odihnă, medical, fără plată)</td></tr>
+        <tr><td>Amenzi</td><td>Amenzi rutiere atribuite, cu valoare și dată</td></tr>
+        <tr><td>Daune</td><td>Incidente/accidente atribuite șoferului</td></tr>
+        <tr><td>Documente</td><td>Fișiere atașate (permis, contract, adeverințe)</td></tr>
+        <tr><td>Încetare</td><td>Motiv și dată ieșire din firmă</td></tr>
+      </table>
+
+      <h4>Filtrare în listă</h4>
+      <ul style="font-size:9.5pt;padding-left:18px;">
+        <li>Căutare după nume, funcție, telefon</li>
+        <li>Filtrare doar angajați activi</li>
+      </ul>
+
+      <div class="callout info">
+        Angajații marcați ca inactivi nu mai apar în listele dropdown din modulele Curse, Bursă și Tahograf.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     ADMINISTRARE
+═══════════════════════════════════════ -->
+<div class="content page-break" id="arhiva">
+  <div class="section-label">Secțiunile 24 – 28 — Administrare</div>
+  <h2 class="section-title">Arhivă, Formulare &amp; Administrare</h2>
+
+  <div class="module-section">
+    <div class="module-header">
+      <div class="module-icon">🗄</div>
+      <div class="module-info">
+        <h3>Arhivă (Birocrație)</h3>
+        <p class="module-desc">Arhivare documente, transporturi și comenzi Bursă în format digitizat</p>
+      </div>
+    </div>
+    <div class="module-body">
+      <p>Modulul <strong>Arhivă</strong> permite stocarea structurată a documentelor administrative,
+      organizate pe categorii. Suportă documente generale, transporturi arhivate și comenzi bursă arhivate,
+      toate cu posibilitate de descărcare.</p>
+    </div>
+  </div>
+
+  <div class="module-section" id="formulare" style="margin-top:20px;">
+    <div class="module-header">
+      <div class="module-icon">📄</div>
+      <div class="module-info">
+        <h3>Formulare</h3>
+        <p class="module-desc">Generare automată formulare tipizate (cereri concediu, declarații)</p>
+      </div>
+    </div>
+    <div class="module-body">
+      <p>Modulul <strong>Formulare</strong> permite generarea automată a documentelor tipizate completate
+      cu datele angajatului din baza de date. Formularele generate pot fi descărcate ca PDF și vizibilitatea
+      lor poate fi controlată (active / ascunse).</p>
+    </div>
+  </div>
+
+  <div class="module-section" id="numere" style="margin-top:20px;">
+    <div class="module-header">
+      <div class="module-icon">🔢</div>
+      <div class="module-info">
+        <h3>Numere de Înregistrare</h3>
+        <p class="module-desc">Registru intrări-ieșiri cu numerotare automată per an</p>
+      </div>
+    </div>
+    <div class="module-body">
+      <p>Registru electronic de corespondență. Fiecare document primit sau emis primește un număr
+      de înregistrare unic în cadrul anului curent. La 1 ianuarie numerotarea se resetează automat
+      prin funcția <em>An nou</em>.</p>
+      <table class="doc-table">
+        <tr><th>Câmp</th><th>Descriere</th></tr>
+        <tr><td>Număr înregistrare</td><td>Autoincrement per an</td></tr>
+        <tr><td>Data</td><td>Data înregistrării</td></tr>
+        <tr><td>De la / Către</td><td>Emitent sau destinatar</td></tr>
+        <tr><td>Subiect</td><td>Descrierea documentului</td></tr>
+        <tr><td>Tip</td><td>Intrare sau Ieșire</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="module-section" id="loguri" style="margin-top:20px;">
+    <div class="module-header">
+      <div class="module-icon">📝</div>
+      <div class="module-info">
+        <h3>Loguri Sistem</h3>
+        <p class="module-desc">Audit complet al activității utilizatorilor în aplicație (doar Admin)</p>
+      </div>
+    </div>
+    <div class="module-body">
+      <p>Modulul <strong>Loguri</strong> înregistrează automat toate acțiunile semnificative din aplicație:
+      adăugări, modificări, ștergeri, login/logout. Administratorul poate vedea ce utilizator a efectuat
+      ce acțiune și când.</p>
+      <ul style="font-size:9.5pt;padding-left:18px;">
+        <li>Câmpuri: utilizator, acțiune, modul, detalii, timestamp</li>
+        <li>Badge în nav arată numărul de loguri necitite</li>
+        <li>Filtrare și sortare disponibile</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="module-section" id="admin" style="margin-top:20px;">
+    <div class="module-header">
+      <div class="module-icon">⚙</div>
+      <div class="module-info">
+        <h3>Administrare Utilizatori</h3>
+        <p class="module-desc">Gestionare conturi, roluri, parole și setări sistem</p>
+      </div>
+    </div>
+    <div class="module-body">
+      <p>Panoul de <strong>Administrare</strong> permite adminului să gestioneze conturile utilizatorilor:
+      creare, editare, schimbare rol, resetare parolă, activare/dezactivare cont.</p>
+
+      <h4>Gestionare utilizatori</h4>
+      <table class="doc-table">
+        <tr><th>Operațiune</th><th>Descriere</th></tr>
+        <tr><td>Adăugare utilizator</td><td>Creare cont nou cu email, nume și rol</td></tr>
+        <tr><td>Editare</td><td>Modificare date și rol</td></tr>
+        <tr><td>Activare / Dezactivare</td><td>Toggle acces fără ștergerea contului</td></tr>
+        <tr><td>Ștergere</td><td>Eliminare permanentă cont</td></tr>
+      </table>
+
+      <h4>Setări aplicație</h4>
+      <p>Secțiunea <em>Setări</em> permite configurarea parametrilor globali ai aplicației
+      (categorii cheltuieli, configurare email CRM, chei API).</p>
+
+      <div class="callout">
+        Există un singur cont de <strong>superadmin</strong> care nu poate fi șters sau dezactivat.
+        Resetarea parolei se face direct din baza de date dacă accesul este pierdut.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     INTERFAȚĂ & PERSONALIZARE
+═══════════════════════════════════════ -->
+<div class="content page-break" id="interfata">
+  <div class="section-label">Anexă</div>
+  <h2 class="section-title">Interfață &amp; Personalizare</h2>
+
+  <div class="module-section">
+    <div class="module-header">
+      <div class="module-icon">🎨</div>
+      <div class="module-info">
+        <h3>Teme de Culoare</h3>
+        <p class="module-desc">6 teme vizuale, mod Zi/Noapte</p>
+      </div>
+    </div>
+    <div class="module-body">
+      <p>Aplicația suportă 6 teme de culoare, fiecare în variantă zi și noapte.
+      Tema se schimbă instant, fără reîncărcare pagină, și este reținută în browser.</p>
+      <div class="legend">
+        <span class="chip" style="background:#C9A84C;color:#fff;">Auriu</span>
+        <span class="chip" style="background:#3B82F6;color:#fff;">Albastru</span>
+        <span class="chip" style="background:#6B7280;color:#fff;">Monocrom</span>
+        <span class="chip" style="background:#7C9E8A;color:#fff;">Sage</span>
+        <span class="chip" style="background:#D97706;color:#fff;">Sunset</span>
+        <span class="chip" style="background:#7C3AED;color:#fff;">Violet</span>
+        <span class="chip chip-red">Rose</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="module-section" style="margin-top:20px;">
+    <div class="module-header">
+      <div class="module-icon">✏️</div>
+      <div class="module-info">
+        <h3>Stiluri de Afișare</h3>
+        <p class="module-desc">Classic (emoji) vs Modern (Phosphor Icons + Inter), densitate și font size</p>
+      </div>
+    </div>
+    <div class="module-body">
+      <p>Independent de temă, utilizatorul poate alege stilul de afișare din meniul <strong>Stil ▾</strong>:</p>
+
+      <table class="doc-table">
+        <tr><th>Opțiune</th><th>Classic</th><th>Modern</th></tr>
+        <tr><td>Iconițe</td><td>Emoji unicode</td><td>Phosphor Icons (font vectorial)</td></tr>
+        <tr><td>Font</td><td>Font sistem (Segoe UI)</td><td>Inter (Google Fonts)</td></tr>
+        <tr><td>Densitate</td><td colspan="2">Compact / Normal / Spațios — ajustează padding tabele, butoane, carduri</td></tr>
+        <tr><td>Font size</td><td colspan="2">Slider 12px – 20px, aplicat global</td></tr>
+      </table>
+
+      <p>Toate preferințele sunt salvate în <code>localStorage</code> și aplicate fără flash la fiecare
+      încărcare de pagină.</p>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <p style="font-size:8.5pt;color:var(--muted);text-align:center;margin-top:20px;">
+    Actualizat la 29.06.2026
+  </p>
+</div>
+
+<script>
+/* ── Scroll spy ── */
+var sections = [];
+document.querySelectorAll('[id]').forEach(function(el) {
+  if (document.querySelector('.sb-item[href="#' + el.id + '"]')) {
+    sections.push(el);
+  }
+});
+
+var lastActive = null;
+
+function onScroll() {
+  var scrollY = window.scrollY + 120;
+  var active = null;
+
+  for (var i = sections.length - 1; i >= 0; i--) {
+    if (sections[i].offsetTop <= scrollY) {
+      active = sections[i].id;
+      break;
+    }
+  }
+
+  if (active === lastActive) return;
+  lastActive = active;
+
+  document.querySelectorAll('.sb-item').forEach(function(a) {
+    a.classList.remove('active');
+  });
+
+  if (active) {
+    var link = document.querySelector('.sb-item[href="#' + active + '"]');
+    if (link) {
+      link.classList.add('active');
+      /* auto-expand group if collapsed */
+      var grp = link.closest('.sb-group');
+      if (grp && grp.classList.contains('collapsed')) {
+        grp.classList.remove('collapsed');
+      }
+      /* scroll sidebar to show active item */
+      var nav = document.querySelector('.sb-nav');
+      if (nav) {
+        var linkTop = link.offsetTop;
+        var navScrollTop = nav.scrollTop;
+        var navH = nav.clientHeight;
+        if (linkTop < navScrollTop + 40 || linkTop > navScrollTop + navH - 60) {
+          nav.scrollTo({ top: linkTop - navH / 2, behavior: 'smooth' });
+        }
+      }
+    }
+  }
+}
+
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+/* ── Smooth scroll for anchor links ── */
+document.querySelectorAll('.sb-item[href^="#"]').forEach(function(a) {
+  a.addEventListener('click', function(e) {
+    e.preventDefault();
+    var id = this.getAttribute('href').slice(1);
+    var target = document.getElementById(id);
+    if (target) {
+      var top = target.getBoundingClientRect().top + window.scrollY - 24;
+      window.scrollTo({ top: top, behavior: 'smooth' });
+    }
+  });
+});
+
+/* ── Group toggle ── */
+function toggleGroup(header) {
+  var group = header.parentElement;
+  group.classList.toggle('collapsed');
+}
+
+/* ── Search filter ── */
+function filterSidebar(q) {
+  q = q.toLowerCase().trim();
+  document.querySelectorAll('.sb-group').forEach(function(grp) {
+    var anyVisible = false;
+    grp.querySelectorAll('.sb-item').forEach(function(item) {
+      var text = item.textContent.toLowerCase();
+      var match = !q || text.includes(q);
+      item.classList.toggle('hidden', !match);
+      if (match) anyVisible = true;
+    });
+    grp.classList.toggle('all-hidden', !anyVisible);
+    if (q && anyVisible) grp.classList.remove('collapsed');
+    if (!q) grp.classList.remove('all-hidden');
+  });
+}
+
+/* ── Mobile sidebar ── */
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sb-overlay').classList.toggle('open');
+}
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sb-overlay').classList.remove('open');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+✔ Management flota profesional
+
+gestiune camioane, remorci, autoturisme
+
+mentenanță + amortizări
+
+ITP, RCA, revizii, roviniete, documente cu remindere
+
+alimentări carburant / adblue + consum + rapoarte
+
+cheltuieli administrative
+
+curse + încasări + costuri
+
+dashboard financiar avansat
+
+fișiere uploadate peste tot
+
+tracking kilometri
+
+integrarea între module
+
+✔ HR pentru șoferi
+
+salarii, fluturași PDF, amenzi, daune
+
+✔ Contabilitate operațională
+
+cheltuieli amortizate
+
+cost per perioadă
+
+cost per km
+
+profit tehnic + profit real
+
+✔ Rapoarte & grafice
+
+consum pe intervale
+
+profit lunar
+
+costuri documente / mentenanță / suplimentare
+
+top camioane
+
+cost pe fiecare categorie
